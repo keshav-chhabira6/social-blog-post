@@ -1,0 +1,10 @@
+cat > .gitignore << 'EOF'
+backend/.env
+backend/venv/
+backend/__pycache__/
+backend/*.pyc
+app-frontend/node_modules/
+app-frontend/dist/
+app-frontend/package-lock.json
+.DS_Store
+EOF

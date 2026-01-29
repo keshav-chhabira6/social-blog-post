@@ -1,0 +1,88 @@
+# Create new README
+cat > README.md << 'EOF'
+# Social Blog Post
+
+A modern blogging platform built with React and Flask.
+
+## Features
+- User authentication (Email/Password + OAuth)
+- Create, edit, delete blog posts
+- Like and comment system
+- Anonymous commenting
+- Responsive design
+
+## Tech Stack
+- **Frontend**: React, Vite, Tailwind CSS
+- **Backend**: Flask, PostgreSQL, SQLAlchemy
+- **Auth**: JWT, OAuth (Google, GitHub)
+
+## Quick Start
+
+### Prerequisites
+- Python 3.8+
+- Node.js 16+
+- PostgreSQL 12+
+
+### Setup
+
+1. **Clone and setup database**
+```bash
+git clone https://github.com/keshav-chhabira6/auth_project.git
+cd auth_project
+
+# Create database
+psql -U postgres
+CREATE DATABASE blog_db;
+\q
+```
+
+2. **Backend setup**
+```bash
+cd backend
+python -m venv venv
+source venv/bin/activate  # On Mac/Linux
+# or: venv\Scripts\activate  # On Windows
+
+pip install flask flask-cors flask-sqlalchemy flask-jwt-extended psycopg2-binary werkzeug python-dotenv requests
+
+# Create .env file from template
+cp .env.example .env
+# Edit .env and add your actual credentials
+
+# Initialize database
+python
+>>> from app import app, db
+>>> with app.app_context():
+...     db.create_all()
+>>> exit()
+
+# Run backend
+python app.py
+```
+
+3. **Frontend setup** (new terminal)
+```bash
+cd app-frontend
+npm install
+npm run dev
+```
+
+4. **Open browser**
+```
+http://localhost:5173
+```
+
+## Environment Variables
+
+Create `backend/.env` file with:
+- `DATABASE_URL` - PostgreSQL connection string
+- `SECRET_KEY` - JWT secret key
+- `GOOGLE_CLIENT_ID` - Google OAuth credentials
+- `GOOGLE_CLIENT_SECRET` - Google OAuth secret
+- `GITHUB_CLIENT_ID` - GitHub OAuth credentials  
+- `GITHUB_CLIENT_SECRET` - GitHub OAuth secret
+- `FRONTEND_URL` - Frontend URL (default: http://localhost:5173)
+
+## License
+MIT
+EOF
